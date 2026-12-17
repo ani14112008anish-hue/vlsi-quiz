@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VLSI Using Verilog — 30-question multiple choice class test.">
+  <title>VLSI Using Verilog — Class Test</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <!-- ============================== LANDING ============================== -->
+  <section id="landingView" class="view landing-view" aria-label="Student registration">
+    <div class="landing-hero">
+      <svg class="hero-art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="circuitGrid" width="46" height="46" patternUnits="userSpaceOnUse">
+            <path d="M46 0H0V46" fill="none" stroke="rgba(148,197,255,.10)" stroke-width="1"/>
+            <circle cx="0" cy="0" r="1.6" fill="rgba(148,197,255,.22)"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="900" fill="url(#circuitGrid)"/>
+        <g fill="none" stroke="rgba(45,212,191,.22)" stroke-width="1.5">
+          <path d="M620 70h90v120h60"/>
+          <path d="M700 190v150h-70v90"/>
+          <path d="M80 610h110v80h90"/>
+          <path d="M190 690v120h170"/>
+          <path d="M640 640h90v110h-60"/>
+        </g>
+        <g fill="#2dd4bf" opacity=".55">
+          <circle cx="620" cy="70" r="4"/><circle cx="770" cy="190" r="4"/>
+          <circle cx="630" cy="430" r="4"/><circle cx="80" cy="610" r="4"/>
+          <circle cx="190" cy="810" r="4"/><circle cx="670" cy="750" r="4"/>
+        </g>
+        <g fill="none" stroke="rgba(45,212,191,.35)" stroke-width="2" transform="translate(604 760)">
+          <rect x="-34" y="-34" width="68" height="68" rx="10"/>
+          <path d="M-14-14h28v28h-28zM-46-14h12M-46 0h12M-46 14h12M34-14h12M34 0h12M34 14h12M-14-46v12M0-46v12M14-46v12M-14 34v12M0 34v12M14 34v12"/>
+        </g>
+      </svg>
+
+      <header class="landing-header">
+        <div class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="8" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 3v5M16 3v5M20 3v5M12 24v5M16 24v5M20 24v5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>VLSI Using Verilog</strong><small>Class Test Portal</small></span>
+        </div>
+        <span class="header-chip">MCQ Assessment</span>
+      </header>
+
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Diploma in Electronics &amp; Communication Engineering</p>
+        <h1>VLSI Using<br><span>Verilog</span></h1>
+        <p class="hero-lead">A 30-question multiple-choice class test covering CMOS logic, VLSI design flow, HDL basics, and Verilog modeling styles.</p>
+
+        <div class="fact-strip" aria-label="Test details">
+          <div class="fact"><strong id="factQuestions">30</strong><span>Questions</span></div>
+          <div class="fact"><strong>MCQ</strong><span>Test type</span></div>
+          <div class="fact"><strong id="factMarks">30</strong><span>Total marks</span></div>
+          <div class="fact"><strong>1</strong><span>Mark / question</span></div>
+        </div>
+
+        <div class="instructions">
+          <h2>Before you begin</h2>
+          <ul>
+            <li><span class="check-dot" aria-hidden="true">✓</span> Enter your <strong>full name</strong> and <strong>register number</strong>.</li>
+            <li><span class="check-dot" aria-hidden="true">✓</span> Choose one answer for each of the 30 questions.</li>
+            <li><span class="check-dot" aria-hidden="true">✓</span> Only <strong>one submission</strong> is allowed per register number.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="landing-footer">VLSI Using Verilog · MCQ Question Bank · Part A</footer>
+    </div>
+
+    <div class="entry-panel">
+      <div class="entry-inner" id="mainContent">
+        <div class="entry-card">
+          <div class="entry-card-head">
+            <span class="step-chip">Step 1 of 2</span>
+            <h2>Student details</h2>
+            <p>Enter your details to begin the test.</p>
+          </div>
+
+          <div id="serverAlert" class="alert alert-error" role="alert" hidden>
+            <strong>Could not reach the quiz service.</strong>
+            <span>Check your internet connection, then refresh this page.</span>
+          </div>
+
+          <form id="registerForm" novalidate autocomplete="on">
+            <div class="field">
+              <label for="studentName">Full name</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+                <input id="studentName" name="name" type="text" placeholder="e.g. Aarthi R" maxlength="60" autocomplete="name" autocapitalize="words" required aria-describedby="nameError">
+              </div>
+              <p class="field-error" id="nameError" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="registerNumber">Register number</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                <input id="registerNumber" name="registerNumber" type="text" placeholder="e.g. 22EC1042" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="regError">
+              </div>
+              <p class="field-error" id="regError" hidden></p>
+            </div>
+
+            <div id="formError" class="alert alert-error" role="alert" hidden></div>
+
+            <button type="submit" id="startBtn" class="btn btn-primary btn-lg btn-block">
+              <span class="btn-label">Start Test</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <p class="privacy-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Your name and register number are used only to record your test score.
+          </p>
+        </div>
+
+        <div id="lastResultBanner" class="last-result" hidden>
+          <div>
+            <span class="last-result-label">Previous result on this device</span>
+            <strong id="lastResultText"></strong>
+          </div>
+          <button type="button" id="viewLastResult" class="btn btn-ghost-dark btn-sm">View result</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== QUIZ ============================== -->
+  <section id="quizView" class="view quiz-view" aria-label="Class test" hidden>
+    <header class="quiz-top">
+      <div class="quiz-top-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="8" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 3v5M16 3v5M20 3v5M12 24v5M16 24v5M20 24v5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>VLSI Using Verilog</strong><small>Class Test</small></span>
+        </div>
+        <div class="student-pill">
+          <span class="avatar" id="studentAvatar" aria-hidden="true">S</span>
+          <span class="student-pill-text">
+            <strong id="headerStudentName">Student</strong>
+            <small id="headerRegisterNumber">Reg. No.</small>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="quiz-progress-rail" aria-hidden="true"><div id="topProgressBar" class="quiz-progress-fill"></div></div>
+
+    <main class="quiz-layout">
+      <section class="question-card" aria-labelledby="questionText">
+        <div class="question-meta">
+          <span class="question-number" id="questionCounter">Question 1 of 30</span>
+          <span class="saved-state" id="savedState" aria-live="polite"></span>
+        </div>
+
+        <h1 class="question-text" id="questionText"></h1>
+        <pre class="code-block" id="questionCode" hidden><code id="questionCodeText"></code></pre>
+
+        <div class="options" id="optionsList" role="radiogroup" aria-labelledby="questionText"></div>
+
+        <div class="question-nav">
+          <button type="button" class="btn btn-outline" id="prevBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>Previous</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="nextBtn">
+            <span>Next Question</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="quiz-sidebar">
+        <div class="side-card">
+          <div class="side-head">
+            <h2>Question Navigator</h2>
+            <span class="answered-chip"><strong id="answeredCount">0</strong> / <span id="totalCount">30</span> answered</span>
+          </div>
+          <div class="palette" id="questionPalette" aria-label="Jump to question"></div>
+          <div class="legend">
+            <span><i class="dot dot-answered"></i> Answered</span>
+            <span><i class="dot dot-current"></i> Current</span>
+            <span><i class="dot dot-empty"></i> Not answered</span>
+          </div>
+          <button type="button" class="btn btn-submit btn-block" id="submitSideBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Submit Test
+          </button>
+          <p class="side-note">Each question carries 1 mark. No negative marking.</p>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ============================== RESULT ============================== -->
+  <section id="resultView" class="view result-view" aria-label="Test result" hidden>
+    <header class="result-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="8" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 3v5M16 3v5M20 3v5M12 24v5M16 24v5M20 24v5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>VLSI Using Verilog</strong><small>Class Test</small></span>
+      </div>
+    </header>
+
+    <main class="result-wrap">
+      <article class="result-card">
+        <div class="result-burst" aria-hidden="true"></div>
+        <div class="result-head">
+          <span class="result-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <p class="eyebrow-dark">Test submitted successfully</p>
+          <h1 id="resGreeting">Well done!</h1>
+          <p class="result-student"><strong id="resName"></strong><span class="dot-sep">•</span><span id="resReg"></span></p>
+        </div>
+
+        <div class="score-panel">
+          <div class="score-donut" id="scoreDonut" role="img" aria-label="Score percentage">
+            <div class="score-donut-inner">
+              <strong id="resPercent">0%</strong>
+              <span>Score</span>
+            </div>
+          </div>
+          <div class="score-main">
+            <span class="score-label">Your score</span>
+            <div class="score-line">
+              <strong id="resScore">0</strong><span>/ <span id="resTotal">30</span></span>
+            </div>
+            <div class="score-badges">
+              <span class="badge" id="resStatus">Pass</span>
+              <span class="score-outof" id="resOutOf">1 mark per question</span>
+            </div>
+            <p class="score-message" id="resMessage"></p>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat stat-correct"><span class="stat-icon" aria-hidden="true">✓</span><div><strong id="resCorrect">0</strong><span>Correct</span></div></div>
+          <div class="stat stat-wrong"><span class="stat-icon" aria-hidden="true">✕</span><div><strong id="resWrong">0</strong><span>Incorrect</span></div></div>
+          <div class="stat stat-skipped"><span class="stat-icon" aria-hidden="true">–</span><div><strong id="resSkipped">0</strong><span>Unanswered</span></div></div>
+          <div class="stat stat-time"><span class="stat-icon" aria-hidden="true">◷</span><div><strong id="resTime">0m</strong><span>Time taken</span></div></div>
+        </div>
+
+        <p class="result-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+          Your score has been saved against your name and register number. Correct answers are not displayed here.
+        </p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-outline" id="printResultBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+            Print Result
+          </button>
+          <button type="button" class="btn btn-primary" id="finishBtn">Done</button>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <!-- ============================== MODAL ============================== -->
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div class="modal-backdrop" data-modal-cancel></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody" tabindex="-1">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close dialog" data-modal-cancel>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/backend.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

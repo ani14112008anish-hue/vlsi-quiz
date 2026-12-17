@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Teacher Dashboard — VLSI Using Verilog</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/teacher.css">
+</head>
+<body class="teacher-page">
+  <header class="teacher-header">
+    <div class="teacher-header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="8" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 3v5M16 3v5M20 3v5M12 24v5M16 24v5M20 24v5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>VLSI Using Verilog</strong><small>Teacher Dashboard</small></span>
+      </div>
+      <div id="dashHeaderActions" class="header-actions" hidden>
+        <a id="studentQuizLink" class="btn btn-outline btn-sm" href="./" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          Student Quiz
+        </a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================== TEACHER LOGIN ============================== -->
+  <section id="loginView" class="login-view" aria-label="Teacher sign in" hidden>
+    <form id="loginForm" class="login-card" novalidate>
+      <span class="login-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>
+      </span>
+      <h1>Teacher sign in</h1>
+      <p class="login-lead">Enter the teacher password to view class results.</p>
+      <div class="field">
+        <label for="teacherPassword">Teacher password</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        </div>
+      </div>
+      <p id="loginError" class="alert alert-error" role="alert" hidden></p>
+      <button type="submit" id="loginBtn" class="btn btn-primary btn-block"><span>Open Dashboard</span></button>
+      <p class="login-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+        <span>Results are stored securely online. Only someone with the teacher password can view or delete them.</span>
+      </p>
+    </form>
+  </section>
+
+  <!-- ============================== DASHBOARD ============================== -->
+  <main id="dashView" class="dash-view">
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow-dark">Teacher Dashboard</p>
+        <h1>Class Results</h1>
+        <p class="dash-sub" id="dashSubtitle">VLSI Using Verilog · 30 questions · 1 mark each</p>
+      </div>
+      <div class="dash-actions">
+        <button type="button" id="refreshBtn" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>
+          <span>Refresh</span>
+        </button>
+        <button type="button" id="exportBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="share-bar">
+      <span class="share-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      </span>
+      <div class="share-text">
+        <span>Student quiz link</span>
+        <code id="studentLink">—</code>
+      </div>
+      <button type="button" id="copyLinkBtn" class="btn btn-outline btn-sm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <span>Copy Link</span>
+      </button>
+    </div>
+
+    <section class="overview-grid" aria-label="Class summary">
+      <article class="overview-card">
+        <span class="overview-icon overview-icon-teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <div>
+          <span class="overview-label">Submissions</span>
+          <strong id="statSubmissions">0</strong>
+          <small id="statSubmissionsNote">students have completed the test</small>
+        </div>
+      </article>
+      <article class="overview-card">
+        <span class="overview-icon overview-icon-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        </span>
+        <div>
+          <span class="overview-label">Class Average</span>
+          <strong id="statAverage">0 <em>/ 30</em></strong>
+          <small id="statAverageNote">0% average score</small>
+        </div>
+      </article>
+      <article class="overview-card">
+        <span class="overview-icon overview-icon-amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+        </span>
+        <div>
+          <span class="overview-label">Highest Score</span>
+          <strong id="statHighest">0 <em>/ 30</em></strong>
+          <small id="statHighestNote">No submissions yet</small>
+        </div>
+      </article>
+      <article class="overview-card">
+        <span class="overview-icon overview-icon-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+        </span>
+        <div>
+          <span class="overview-label">Pass Rate</span>
+          <strong id="statPassRate">0%</strong>
+          <small id="statPassNote">Pass mark: 15 / 30</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="results-card" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">Student Marks</h2>
+          <p id="resultsMeta">No submissions yet</p>
+        </div>
+        <div class="results-tools">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="searchInput" type="search" placeholder="Search name or register no." aria-label="Search students" autocomplete="off">
+          </div>
+          <label class="sr-only" for="sortSelect">Sort results</label>
+          <select id="sortSelect" aria-label="Sort results">
+            <option value="newest">Newest first</option>
+            <option value="highest">Highest score</option>
+            <option value="lowest">Lowest score</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="register">Register no.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th scope="col">Student Name</th>
+              <th scope="col">Register No.</th>
+              <th scope="col">Score</th>
+              <th scope="col">Percentage</th>
+              <th scope="col">Result</th>
+              <th scope="col">Submitted</th>
+              <th scope="col" class="th-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          </span>
+          <h3 id="emptyTitle">No submissions yet</h3>
+          <p id="emptyText">Share the student quiz link above. Marks will appear here automatically as students submit their tests.</p>
+        </div>
+      </div>
+
+      <div class="results-foot">
+        <span id="lastUpdated">Not updated yet</span>
+        <button type="button" id="clearAllBtn" class="link-danger" hidden>Clear all results</button>
+      </div>
+    </section>
+
+    <p id="dashFootnote" class="dash-footnote">Results are stored online in Supabase and stay available 24/7 — no computer needs to stay on.</p>
+  </main>
+
+  <!-- ============================== MODAL ============================== -->
+  <div class="modal-layer" id="tModalLayer" hidden>
+    <div class="modal-backdrop" data-t-modal-cancel></div>
+    <div class="modal" id="tModal" role="dialog" aria-modal="true" aria-labelledby="tModalTitle" aria-describedby="tModalBody" tabindex="-1">
+      <button type="button" class="modal-close" id="tModalClose" aria-label="Close dialog" data-t-modal-cancel>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-icon" id="tModalIcon" aria-hidden="true"></div>
+      <h2 id="tModalTitle"></h2>
+      <div class="modal-body" id="tModalBody"></div>
+      <div class="modal-actions" id="tModalActions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/backend.js" defer></script>
+  <script src="js/teacher.js" defer></script>
+</body>
+</html>

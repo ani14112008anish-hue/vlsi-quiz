@@ -1,0 +1,36 @@
+# ============================================================
+# Local-only files — never pushed to GitHub
+# ============================================================
+# The original PC server, launchers, answer key and local results stay on
+# this computer. The public GitHub repo only contains the static website.
+
+# Answer key + local data
+private/
+data/
+tools/
+
+# PC-only launchers / server
+server.ps1
+start-quiz.bat
+start-quiz-public.bat
+get-cloudflared.bat
+
+# Private Supabase seed (contains the answer key, teacher password, results)
+supabase/seed.sql
+
+# ============================================================
+# Runtime data (legacy local server)
+# ============================================================
+data/results.json
+data/results.json.tmp
+data/latest-link.txt
+data/*.log
+
+# Downloaded tunnel helper (55 MB) — run get-cloudflared.bat instead
+tools/cloudflared.exe
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
